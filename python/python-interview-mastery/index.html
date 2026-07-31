@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Interview Mastery - Master the Top 100 Python Interview Questions</title>
+    <meta name="description" content="Master the Top 100 Python Interview Questions with Detailed Explanations, Interactive Examples, Real-World Projects, Coding Challenges, and Interview Tips.">
+    <meta name="keywords" content="Python, interview, questions, programming, coding, preparation, tutorial, learn python">
+    <meta name="author" content="Python Interview Mastery">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Python Interview Mastery - Master the Top 100 Python Interview Questions">
+    <meta property="og:description" content="Master Python from beginner to advanced through the Top 100 Interview Questions with detailed explanations, interactive coding examples, quizzes, and projects.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pythoninterviewmastery.com">
+    <meta property="og:image" content="https://pythoninterviewmastery.com/assets/images/og-image.png">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Python Interview Mastery">
+    <meta name="twitter:description" content="Master Python interviews with 100 comprehensive lessons, interactive coding, quizzes, and projects.">
+    <meta name="twitter:image" content="https://pythoninterviewmastery.com/assets/images/twitter-image.png">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "Python Interview Mastery",
+        "description": "Master the Top 100 Python Interview Questions with Detailed Explanations, Interactive Examples, Real-World Projects, Coding Challenges, and Interview Tips.",
+        "provider": {
+            "@type": "Organization",
+            "name": "Python Interview Mastery",
+            "url": "https://pythoninterviewmastery.com"
+        },
+        "educationalLevel": "Beginner to Advanced",
+        "numberOfLessons": 100,
+        "teaches": "Python Programming, Interview Preparation"
+    }
+    </script>
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Prism.js Theme -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+</head>
+<body>
+    <!-- Loading Skeleton -->
+    <div id="loading-skeleton" class="loading-skeleton" aria-hidden="true">
+        <div class="skeleton-sidebar"></div>
+        <div class="skeleton-main">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-content">
+                <div class="skeleton-line w-75"></div>
+                <div class="skeleton-line w-50"></div>
+                <div class="skeleton-line w-90"></div>
+                <div class="skeleton-line w-60"></div>
+                <div class="skeleton-line w-80"></div>
+                <div class="skeleton-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container" style="display:none;">
+        <!-- Sidebar Overlay (mobile) -->
+        <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="sidebar" role="navigation" aria-label="Main navigation">
+            <div class="sidebar-header">
+                <a href="#/" class="sidebar-logo" aria-label="Home">
+                    <span class="logo-icon">🐍</span>
+                    <span class="logo-text">Python<span class="logo-accent">Mastery</span></span>
+                </a>
+                <button id="sidebar-close" class="sidebar-close" aria-label="Close sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="sidebar-search">
+                <div class="search-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="search" id="search-input" class="search-input" placeholder="Search lessons..." aria-label="Search lessons">
+                    <button id="search-clear" class="search-clear" aria-label="Clear search" style="display:none;">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+                <div id="search-results" class="search-results" style="display:none;"></div>
+            </div>
+
+            <!-- Progress Summary -->
+            <div class="sidebar-progress">
+                <div class="progress-summary">
+                    <span class="progress-label">Progress</span>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="progress-bar-fill" style="width:0%"></div>
+                </div>
+                <span class="progress-count" id="progress-count">0 / 100 lessons</span>
+            </div>
+
+            <!-- Category Navigation -->
+            <nav class="sidebar-categories" aria-label="Course categories">
+                <div class="category-item active" data-category="all">
+                    <i class="fas fa-home"></i>
+                    <span>All Lessons</span>
+                </div>
+                <div class="category-item" data-category="fundamentals">
+                    <i class="fas fa-cube"></i>
+                    <span>1. Python Fundamentals</span>
+                    <span class="category-count">1-20</span>
+                </div>
+                <div class="category-item" data-category="functions">
+                    <i class="fas fa-code-branch"></i>
+                    <span>2. Functions, OOP & Modules</span>
+                    <span class="category-count">21-40</span>
+                </div>
+                <div class="category-item" data-category="datastructures">
+                    <i class="fas fa-database"></i>
+                    <span>3. Data Structures & File Handling</span>
+                    <span class="category-count">41-60</span>
+                </div>
+                <div class="category-item" data-category="advanced">
+                    <i class="fas fa-microchip"></i>
+                    <span>4. Advanced Python & Libraries</span>
+                    <span class="category-count">61-80</span>
+                </div>
+                <div class="category-item" data-category="interview">
+                    <i class="fas fa-briefcase"></i>
+                    <span>5. Interview, Performance & Modern Python</span>
+                    <span class="category-count">81-100</span>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="sidebar-actions" style="flex-wrap:wrap;">
+                    <button id="bookmarks-btn" class="sidebar-action-btn" aria-label="Bookmarks">
+                        <i class="fas fa-bookmark"></i>
+                        <span>Bookmarks</span>
+                        <span class="badge" id="bookmarks-badge">0</span>
+                    </button>
+                    <button id="recent-btn" class="sidebar-action-btn" aria-label="Recently viewed">
+                        <i class="fas fa-clock-rotate"></i>
+                        <span>Recent</span>
+                        <span class="badge" id="recent-badge">0</span>
+                    </button>
+                    <button id="stats-btn" class="sidebar-action-btn" aria-label="Statistics" title="Statistics">
+                        <i class="fas fa-chart-bar"></i>
+                    </button>
+                    <button id="achievements-btn" class="sidebar-action-btn" aria-label="Achievements" title="Achievements">
+                        <i class="fas fa-trophy"></i>
+                    </button>
+                    <button id="daily-btn" class="sidebar-action-btn" aria-label="Daily Challenge" title="Daily Challenge">
+                        <i class="fas fa-calendar-day"></i>
+                    </button>
+                    <button id="notes-btn" class="sidebar-action-btn" aria-label="Notes" title="Notes">
+                        <i class="fas fa-pen"></i>
+                    </button>
+                    <button id="deep-quiz-side-btn" class="sidebar-action-btn" aria-label="Deep Quiz" title="Deep Python Quiz [Z]">
+                        <i class="fas fa-brain"></i>
+                    </button>
+                    <button id="export-btn" class="sidebar-action-btn" aria-label="Export Progress" title="Export Progress">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <div class="theme-toggle-wrapper">
+                    <span class="theme-label">
+                        <i class="fas fa-moon"></i>
+                    </span>
+                    <label class="toggle-switch" aria-label="Toggle dark mode">
+                        <input type="checkbox" id="theme-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="theme-label">
+                        <i class="fas fa-sun"></i>
+                    </span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content" role="main">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button id="sidebar-toggle" class="top-bar-btn" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-title">
+                    <span id="page-title">Python Interview Mastery</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button id="deep-quiz-btn" class="top-bar-btn" aria-label="Deep quiz" title="Deep Python Quiz [Z]">
+                        <i class="fas fa-brain"></i>
+                    </button>
+                    <button id="quiz-random-btn" class="top-bar-btn" aria-label="Random quiz" title="Random Quiz [Q]">
+                        <i class="fas fa-question-circle"></i>
+                    </button>
+                    <button id="playground-btn" class="top-bar-btn" aria-label="Open playground" title="Python Playground">
+                        <i class="fas fa-terminal"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div id="page-content" class="page-content"></div>
+
+            <!-- Footer -->
+            <footer class="app-footer" role="contentinfo">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <span class="logo-icon">🐍</span>
+                        <span class="logo-text">Python<span class="logo-accent">Mastery</span></span>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#/" data-nav>Home</a>
+                        <a href="#/about" data-nav>About</a>
+                        <a href="#/projects" data-nav>Projects</a>
+                    </div>
+                    <div class="footer-copyright">
+                        &copy; 2026 Python Interview Mastery. Built with <i class="fas fa-heart" style="color: var(--accent);"></i> for Python developers.
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+        <div class="bottom-nav-items">
+            <button class="bottom-nav-item active" data-nav="/" aria-label="Home">
+                <i class="fas fa-home"></i>
+                <span class="bnav-label">Home</span>
+            </button>
+            <button class="bottom-nav-item" data-nav="/daily" aria-label="Daily">
+                <i class="fas fa-calendar-day"></i>
+                <span class="bnav-label">Daily</span>
+            </button>
+            <button class="bottom-nav-item" data-nav="/stats" aria-label="Stats">
+                <i class="fas fa-chart-bar"></i>
+                <span class="bnav-label">Stats</span>
+            </button>
+            <button class="bottom-nav-item" data-nav="/achievements" aria-label="Achievements">
+                <i class="fas fa-trophy"></i>
+                <span class="bnav-label">Badges</span>
+            </button>
+            <button class="bottom-nav-item" data-nav="/deep-quiz" aria-label="Deep Quiz">
+                <i class="fas fa-brain"></i>
+                <span class="bnav-label">Quiz</span>
+            </button>
+            <button class="bottom-nav-item" data-nav="/notes" aria-label="Notes">
+                <i class="fas fa-pen"></i>
+                <span class="bnav-label">Notes</span>
+                <span class="bnav-badge" id="notes-badge" style="display:none;">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- SVG Definitions -->
+    <svg style="position:absolute;width:0;height:0;">
+        <defs>
+            <linearGradient id="accent-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- Prism.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+
+    <!-- Pyodide for Python execution -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js" defer></script>
+
+    <!-- Application Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/progress.js"></script>
+    <script src="assets/js/search.js"></script>
+    <script src="assets/js/questions.js"></script>
+    <script src="assets/js/quiz.js"></script>
+    <script src="assets/js/playground.js"></script>
+    <script src="assets/js/achievements.js"></script>
+    <script src="assets/js/notes.js"></script>
+    <script src="assets/js/daily.js"></script>
+    <script src="assets/js/stats.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
